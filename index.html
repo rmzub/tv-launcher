@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TV Лаунчер</title>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <header class="top">
@@ -14,14 +14,14 @@
 
   <main id="grid" class="grid" aria-label="Сайти"></main>
 
-  <footer class="hint">◀ ▲ ▼ ▶ — вибір &nbsp;·&nbsp; OK — відкрити</footer>
+  <footer class="hint">Наведіть курсор на плитку й натисніть OK</footer>
 
   <div id="frameView" class="frame-view" hidden>
     <div class="frame-bar">
       <button id="btnClose" class="bar-btn" type="button">← Назад</button>
       <span id="frameTitle" class="frame-title"></span>
       <button id="btnDirect" class="bar-btn" type="button">Відкрити звичайно</button>
-      <span class="frame-hint">▼ — перейти до сайту</span>
+      <span class="frame-hint">Back — повернутися до плиток</span>
     </div>
     <iframe id="frame" title="Сайт"
       sandbox="allow-scripts allow-same-origin allow-forms allow-presentation"
@@ -41,7 +41,7 @@
       };
     }
   </script>
-  <script src="sites.js?v=2"></script>
-  <script src="app.js?v=2"></script>
+  <script src="sites.js?v=4"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

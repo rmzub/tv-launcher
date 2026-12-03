@@ -42,6 +42,8 @@
       btn.appendChild(name);
       btn.addEventListener("click", onTileClick);
       btn.addEventListener("focus", onTileFocus);
+      // У браузері VIDAA стрілки рухають курсор — підсвічуємо плитку, на яку наведено курсор.
+      btn.addEventListener("mouseenter", onTileHover);
       grid.appendChild(btn);
       tiles.push(btn);
     }
@@ -51,6 +53,8 @@
     var idx = +e.currentTarget.getAttribute("data-index");
     openSite(SITES[idx]);
   }
+
+  function onTileHover(e) { if (frameView.hidden) e.currentTarget.focus(); }
 
   function onTileFocus(e) {
     try { localStorage.setItem("lastTile", e.currentTarget.getAttribute("data-index")); } catch (err) {}
@@ -174,7 +178,7 @@
     debugLines.unshift(line);
     debugLines = debugLines.slice(0, 6);
     debugBox.hidden = false;
-    debugBox.textContent = "v2 | " + navigator.userAgent.slice(0, 90) + "\n" + debugLines.join("\n");
+    debugBox.textContent = "v4 | " + navigator.userAgent.slice(0, 90) + "\n" + debugLines.join("\n");
   }
   function showDebug(e, code) {
     debugLog(e.type + "  keyCode=" + code + "  key=" + (e.key || "—"));
