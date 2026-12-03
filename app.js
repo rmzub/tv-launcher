@@ -169,9 +169,21 @@
   }
 
   // ---------- режим налагодження (?debug=1) ----------
-  function showDebug(e, code) {
+  var debugLines = [];
+  function debugLog(line) {
+    debugLines.unshift(line);
+    debugLines = debugLines.slice(0, 6);
     debugBox.hidden = false;
-    debugBox.textContent = "keyCode: " + code + "\nkey: " + (e.key || "—") + "\ncode: " + (e.code || "—");
+    debugBox.textContent = "v2 | " + navigator.userAgent.slice(0, 90) + "\n" + debugLines.join("\n");
+  }
+  function showDebug(e, code) {
+    debugLog(e.type + "  keyCode=" + code + "  key=" + (e.key || "—"));
+  }
+  if (debug) {
+    // Ловимо всі типи подій клавіш і кліки — щоб зрозуміти, що саме браузер ТВ передає сторінці.
+    window.addEventListener("keyup", function (e) { showDebug(e, e.keyCode || e.which); }, true);
+    window.addEventListener("keypress", function (e) { showDebug(e, e.keyCode || e.which); }, true);
+    document.addEventListener("click", function (e) { debugLog("click на " + (e.target.className || e.target.tagName)); }, true);
   }
 
   buildTiles();
@@ -179,5 +191,5 @@
   setInterval(tick, 10000);
   if (location.hash) { try { history.replaceState(null, "", location.pathname + location.search); } catch (err) {} }
   restoreFocus();
-  if (debug) { debugBox.hidden = false; debugBox.textContent = "Режим налагодження: натисніть кнопку на пульті"; }
+  if (debug) debugLog("Режим налагодження: натисніть кнопку на пульті");
 })();

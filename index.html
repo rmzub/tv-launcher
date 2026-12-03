@@ -31,6 +31,16 @@
 
   <div id="debug" class="debug" hidden></div>
 
+  <script>
+    // Показуємо помилки JS прямо на екрані в режимі налагодження (на ТВ немає консолі).
+    if (/[?&]debug=1/.test(location.search)) {
+      window.onerror = function (msg, src, line) {
+        var d = document.getElementById("debug");
+        d.hidden = false;
+        d.textContent = "ПОМИЛКА JS: " + msg + "\n" + (src || "") + ":" + line;
+      };
+    }
+  </script>
   <script src="sites.js"></script>
   <script src="app.js"></script>
 </body>
