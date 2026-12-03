@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV Лаунчер</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Що дивимось?</h1>
+    <div id="clock" class="clock">--:--</div>
+  </header>
+
+  <main id="grid" class="grid" aria-label="Сайти"></main>
+
+  <footer class="hint">◀ ▲ ▼ ▶ — вибір &nbsp;·&nbsp; OK — відкрити</footer>
+
+  <div id="frameView" class="frame-view" hidden>
+    <div class="frame-bar">
+      <button id="btnClose" class="bar-btn" type="button">← Назад</button>
+      <span id="frameTitle" class="frame-title"></span>
+      <button id="btnDirect" class="bar-btn" type="button">Відкрити звичайно</button>
+      <span class="frame-hint">▼ — перейти до сайту</span>
+    </div>
+    <iframe id="frame" title="Сайт"
+      sandbox="allow-scripts allow-same-origin allow-forms allow-presentation"
+      allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+      allowfullscreen referrerpolicy="no-referrer"></iframe>
+  </div>
+
+  <div id="debug" class="debug" hidden></div>
+
+  <script src="sites.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
